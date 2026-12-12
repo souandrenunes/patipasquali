@@ -6,91 +6,79 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fcfbfa;--surface:#fff;--soft:#f5eee5;--text:#201a16;--muted:#665b53;--gold:#b89560;--gold-dark:#947344;--green:#3d4f41;--green-soft:#eef2ef;--border:#e9e1d7;--shadow:0 14px 38px rgba(32,26,22,.07);--radius:20px}
-*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.68;-webkit-font-smoothing:antialiased}
-.c{width:min(100% - 40px,1050px);margin:0 auto}.sec{padding:72px 0}.alt{background:var(--soft)}
-.eye{color:var(--gold-dark);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 14px}
-h1,h2,h3{line-height:1.16;letter-spacing:-.7px}h1{font-size:clamp(34px,5vw,53px);margin:0 auto 20px;max-width:900px}
-h2{font-size:clamp(27px,3.5vw,38px);margin:0 auto 18px;max-width:850px;text-align:center}h3{font-size:20px;margin:0 0 8px}
-p{margin:0 0 16px}.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:790px;margin:0 auto 26px}.ctr{text-align:center}
-.hero{padding:76px 0 64px;text-align:center;background:radial-gradient(ellipse at top,#f1e8dc 0%,var(--bg) 70%)}
-.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 34px;border-radius:999px;box-shadow:var(--shadow);transition:.2s}.btn:hover{background:#2f3e33;transform:translateY(-2px)}
-.btn.full{display:block;text-align:center}.sub{font-size:14px;color:var(--muted);margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.card b.n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
-.list{list-style:none;padding:0;margin:24px auto;max-width:700px}.list li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--border)}.list li::before{content:"✓";position:absolute;left:4px;color:var(--gold-dark);font-weight:800}
-.price{max-width:520px;margin:30px auto 0;background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);padding:32px;text-align:center;box-shadow:var(--shadow)}
-.price .old{text-decoration:line-through;color:var(--muted)}.price .now{font-size:48px;font-weight:800;color:var(--green);line-height:1.1;margin:6px 0}
-details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin:10px auto;max-width:790px}summary{font-weight:700;cursor:pointer}
-.aviso{font-size:13px;color:var(--muted);max-width:790px;margin:0 auto;text-align:center}
-footer{padding:36px 0;text-align:center;font-size:13px;color:var(--muted)}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:rgba(252,251,250,.96);border-top:1px solid var(--border);display:none}@media(max-width:700px){.bar{display:block}body{padding-bottom:72px}}
-.quiz{max-width:720px;margin:0 auto}.prog{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:8px}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
-.qn{font-size:13px;color:var(--muted);margin-bottom:18px}.q h2{text-align:left;font-size:clamp(22px,3vw,30px);margin:0 0 22px}
-.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:16px 18px;margin:10px 0;font:inherit;font-size:17px;color:var(--text);cursor:pointer;transition:.15s}.opt:hover{border-color:var(--gold);transform:translateY(-1px)}
-input[type=text]{width:100%;font:inherit;font-size:18px;padding:16px 18px;border:2px solid var(--border);border-radius:14px;background:#fff;margin:6px 0 16px}input[type=text]:focus{outline:none;border-color:var(--gold)}
-.chk{display:flex;gap:10px;font-size:14px;color:var(--muted);margin:6px 0 20px;align-items:flex-start}.chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--green)}
-.btn[disabled]{opacity:.45;pointer-events:none}button.btn{border:0;cursor:pointer;font-family:inherit}
-.res{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin:20px 0}.res h3{font-size:26px}.res dt{font-weight:800;color:var(--gold-dark);margin-top:14px;font-size:13px;letter-spacing:1px;text-transform:uppercase}.res dd{margin:2px 0 0}
-.hide{display:none}.price{margin-top:20px}</style></head><body>
+:root{--bg:#fcfbfa;--surface:#fff;--soft:#f5eee5;--text:#201a16;--muted:#665b53;--gold:#b89560;--gold-dark:#947344;--green:#3d4f41;--border:#e9e1d7;--shadow:0 14px 38px rgba(32,26,22,.07)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Inter',sans-serif;background:radial-gradient(ellipse at top,#f1e8dc 0%,var(--bg) 65%);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.top{padding:18px 20px;text-align:center;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 20px 40px}
+.box{width:100%;max-width:560px}.step{display:none;animation:in .35s ease}.step.on{display:block}@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.1;letter-spacing:-1px;margin:0 0 14px;text-align:center}
+h2{font-size:clamp(23px,5vw,30px);line-height:1.2;letter-spacing:-.5px;margin:0 0 22px}
+.sub{color:var(--muted);text-align:center;font-size:17px;margin:0 0 28px}
+.btn{display:block;width:100%;background:var(--green);color:#fff;text-decoration:none;text-align:center;font:inherit;font-weight:700;font-size:18px;padding:18px;border:0;border-radius:999px;box-shadow:var(--shadow);cursor:pointer;transition:.2s}.btn:hover{background:#2f3e33}.btn[disabled]{opacity:.4;pointer-events:none}
+.prog{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:26px}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:.35s}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:17px 18px;margin:10px 0;font:inherit;font-size:17px;color:var(--text);cursor:pointer;transition:.15s}.opt:hover,.opt:active{border-color:var(--gold);background:#fffaf2}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:18px;padding:16px 18px;border:2px solid var(--border);border-radius:14px;background:#fff;margin:0 0 16px}input:focus{outline:none;border-color:var(--gold)}
+.chk{display:flex;gap:10px;font-size:13px;color:var(--muted);margin:4px 0 20px;align-items:flex-start}.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--green);flex:none}
+.res{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow);margin:0 0 20px}.eye{color:var(--gold-dark);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px}.res h3{font-size:34px;margin:0 0 10px;letter-spacing:-.8px}.res p{margin:0 0 14px}.res .pa{background:#eef2ef;border-radius:14px;padding:14px 16px;margin:0}
+.price{text-align:center;margin:6px 0 14px}.price s{color:var(--muted)}.price b{font-size:34px;color:var(--green);margin-left:8px}
+.aviso{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0}.err{color:#9c5550;font-size:13px;margin:-8px 0 12px;display:none}
+</style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M57WNVNJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header class="hero"><div class="c">
-<p class="eye">Pati Pasquali · Mentora de mulheres</p>
-<h1 id="h1">Descubra os padrões que estão sabotando a sua vida hoje.</h1>
-<p class="lead" id="lead">Responda 8 perguntas em 3 minutos e receba agora o seu diagnóstico gratuito: qual ferida emocional pesa mais no seu padrão e qual é o primeiro passo para romper o ciclo.</p>
-</div></header>
-<section class="sec"><div class="c"><div class="quiz">
+<div class="top">Pati Pasquali</div>
+<main><div class="box">
 
-<div id="s-intro" class="ctr">
-<button class="btn" id="go">Começar meu diagnóstico grátis</button>
-<p class="sub">Criado por Pati Pasquali, mentora com mais de 25 anos atendendo pessoas · Leva 3 minutos</p>
-<ul class="list" style="text-align:left"><li>Você diz sim por fora e não por dentro</li><li>Aguenta demais para não ficar sozinha</li><li>Faz tudo por todos e se coloca por último</li><li>Pensa “se eu não fizer, ninguém faz”</li><li>Se irrita com o que “não é justo”</li></ul>
-<p class="lead">Isso não é defeito. É padrão, e todo padrão tem uma origem. Por trás da maioria deles existem 5 feridas emocionais. O diagnóstico mostra qual pesa mais em você.</p>
+<div class="step on" id="s-intro">
+<h1>Qual padrão está sabotando a sua vida?</h1>
+<p class="sub">8 perguntas · 3 minutos · resultado na hora</p>
+<button class="btn" id="go">Começar meu diagnóstico</button>
 </div>
 
-<div id="s-q" class="hide q"><div class="prog"><i id="bar"></i></div><div class="qn" id="qn"></div><h2 id="qt"></h2><div id="opts"></div></div>
+<div class="step" id="s-q"><div class="prog"><i id="bar"></i></div><h2 id="qt"></h2><div id="opts"></div></div>
 
-<div id="s-name" class="hide">
-<h2 style="text-align:left">Seu diagnóstico está pronto.</h2>
-<p>Como você se chama? Vamos usar seu nome só para mostrar o resultado.</p>
-<input type="text" id="nm" placeholder="Seu primeiro nome" autocomplete="given-name">
-<label class="chk"><input type="checkbox" id="ok"><span>Entendi que as respostas falam do meu momento emocional e que este diagnóstico é um ponto de partida de autoconhecimento, que não substitui acompanhamento psicológico.</span></label>
+<div class="step" id="s-lead">
+<h2>Pronto! Para onde enviamos o seu resultado?</h2>
+<label class="f" for="nm">Seu nome</label><input type="text" id="nm" placeholder="Primeiro nome" autocomplete="given-name">
+<label class="f" for="ph">Seu WhatsApp</label><input type="tel" id="ph" placeholder="(54) 99999-9999" autocomplete="tel" inputmode="tel">
+<div class="err" id="err">Confira o número, com DDD.</div>
+<label class="chk"><input type="checkbox" id="ok"><span>Aceito que a Pati Pasquali use meu nome, WhatsApp e minhas respostas para me mostrar o resultado e entrar em contato. Posso pedir a exclusão a qualquer momento.</span></label>
 <button class="btn" id="see" disabled>Ver meu diagnóstico</button>
+<p class="aviso">Ponto de partida de autoconhecimento. Não substitui acompanhamento psicológico.</p>
 </div>
 
-<div id="s-res" class="hide">
-<h2 id="rt" style="text-align:left"></h2>
-<div class="res"><p class="eye">Sua ferida predominante</p><h3 id="rf"></h3><dl>
-<dt>Como aparece</dt><dd id="r1"></dd><dt>O padrão</dt><dd id="r2"></dd><dt>Seu primeiro passo</dt><dd id="r3"></dd><dt>Sua ferida secundária</dt><dd id="r5"></dd></dl></div>
-<div id="vid" class="hide"></div>
-<p class="lead" style="margin:24px 0">O resultado mostra o que pesa mais hoje. Mas ele não mostra de onde veio e o que esse padrão protege em você. Na <b>Sessão de Diagnóstico Mulher de Valor</b> eu aprofundo isso com você, <span id="r4"></span></p>
-<div class="price"><p class="old">De R$ 97</p><p class="now">R$ 47,90</p><p>Sessão individual e online · 50 minutos com a Pati</p>
-<ul class="list" style="text-align:left;margin:10px 0"><li>Você monta o seu quadro do ciclo</li><li>Descobre a origem e o que o padrão protege</li><li>Sai com um primeiro passo claro</li></ul>
-<a class="btn full" id="cta" href="https://kiwify.app/O0eLL3q" target="_blank" rel="noopener">Quero minha Sessão de Diagnóstico</a><p class="sub">Pagamento seguro pela Kiwify</p></div>
-<p class="aviso" style="margin-top:26px">Este diagnóstico é um ponto de partida de autoconhecimento e não substitui acompanhamento psicológico ou psiquiátrico. Se você está em sofrimento intenso, procure ajuda profissional ou ligue para o CVV, 188 (24 horas).</p>
+<div class="step" id="s-res">
+<p class="eye" id="rt"></p>
+<div class="res"><h3 id="rf"></h3><p id="r1"></p><p class="pa"><b>Seu primeiro passo:</b> <span id="r3"></span></p></div>
+<p class="sub" style="margin-bottom:16px">Quer entender de onde vem esse padrão? Faça a sessão individual com a Pati.</p>
+<div class="price"><s>R$ 97</s><b>R$ 47,90</b></div>
+<a class="btn" id="cta" href="https://kiwify.app/O0eLL3q" target="_blank" rel="noopener">Quero minha Sessão de Diagnóstico</a>
+<p class="aviso">Sessão individual online de 50 minutos. Em sofrimento intenso, procure um profissional ou ligue para o CVV, 188.</p>
 </div>
 
-</div></div></section>
-<footer><div class="c">© Pati Pasquali · Caxias do Sul</div></footer>
+</div></main>
 <script>
 window.dataLayer=window.dataLayer||[];
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSddqElTS8mMlBF3mAlZm8IhpM4O4wBnYH1SDpVsvSTwX45K1w/formResponse";
 var Q=[["Quando alguém te pede algo que você não quer fazer, o que costuma acontecer?", ["Digo sim para não decepcionar e depois me irrito comigo", "Digo sim com medo de a pessoa se afastar", "Digo sim e ainda sinto que deveria fazer mais", "Faço eu mesma, porque só confio no meu jeito", "Faço, mas fico ressentida porque não é justo"]], ["Numa discussão com quem você ama, o que mais dói?", ["Sentir que não sou aceita como sou", "O silêncio e a distância depois", "Me sentir pequena ou exposta", "Perceber que o que combinamos não foi cumprido", "Ser tratada de forma injusta"]], ["Quando algo dá errado no trabalho, você…", ["Me retraio e evito me expor", "Fico esperando que alguém me apoie", "Me culpo e sinto vergonha", "Assumo o controle e refaço tudo", "Me irrito, porque fiz a minha parte"]], ["Quando você gasta sem pensar, em geral é porque…", ["Quero me sentir aceita", "Estou me sentindo sozinha", "Me cobro muito e preciso me compensar", "Não confio em ninguém para cuidar do meu dinheiro", "Acho que mereço depois de tanto esforço"]], ["Qual é o seu maior medo no dia a dia?", ["Não ser boa o suficiente", "Ficar sozinha", "Passar vergonha", "Ser enganada", "Não ser reconhecida pelo que faço"]], ["Como as pessoas próximas te descrevem?", ["Reservada ou agradável demais", "Intensa, que precisa de presença", "Prestativa demais", "Controladora", "Exigente e perfeccionista"]], ["Quando ninguém reconhece o que você faz, você sente…", ["Que não sou importante", "Que estão se afastando de mim", "Que sou pequena", "Desconfiança", "Raiva"]], ["Qual frase é mais sua?", ["“Não quero incomodar.”", "“Não me deixa.”", "“Eu deveria ter feito mais.”", "“Se eu não fizer, ninguém faz.”", "“Não é justo.”"]]],R={"R": ["Rejeição", "Você diz sim por medo de decepcionar, se cala para não incomodar e, quando não aguenta mais, explode. Depois vem a culpa.", "Agradar para ser aceita, esconder o que sente e guardar até estourar.", "Hoje, diga um “não” pequeno, sem justificar demais. Observe o que acontece de verdade, e não o que você imagina que vai acontecer.", "de onde esse padrão veio e o que ele protege em você."], "A": ["Abandono", "Você aguenta mais do que deveria para não ficar sozinha, precisa de confirmação de que está tudo bem e sente quando alguém se afasta, mesmo um pouco.", "Se agarrar, cobrar presença e ceder demais para a pessoa ficar.", "Hoje, fique 10 minutos com o desconforto de não receber resposta antes de cobrar. Respire e perceba o que você sente.", "quando esse medo começou e como você pode se dar a presença que busca nos outros."], "H": ["Humilhação", "Você se coloca por último, pede desculpa à toa, faz mais do que devia e sente que nunca é suficiente. Pedir ajuda dá vergonha.", "Servir demais, se sobrecarregar e não receber o que precisa.", "Hoje, peça uma ajuda pequena a alguém, sem pedir desculpa.", "onde você aprendeu que seu valor depende de servir e como separar cuidar de se anular."], "T": ["Traição", "“Se eu não fizer, ninguém faz.” Você tem dificuldade de confiar e de delegar, e acaba sobrecarregada e distante de quem ama.", "Controlar, antecipar o pior e não deixar o outro fazer do jeito dele.", "Hoje, entregue uma tarefa pequena e não corrija o resultado.", "quando a confiança foi quebrada e o que você precisa para confiar de novo, em você e nos outros."], "I": ["Injustiça", "Você exige muito de si e dos outros, se irrita com o que “não é justo” e tem dificuldade de relaxar com erros, os seus e os alheios.", "Rigidez, perfeccionismo e ressentimento guardado.", "Hoje, permita um erro pequeno, seu ou de outra pessoa, sem corrigir nem comentar.", "de onde vem a regra de que errar é perigoso e como flexibilizar sem perder seus valores."]},K=["R","A","H","T","I"];
-var VIDEO_ID="";
-var i=0,sc={R:0,A:0,H:0,T:0,I:0},last="",name="";
+var i=0,sc={R:0,A:0,H:0,T:0,I:0},last="",ans=[];
 function $(x){return document.getElementById(x)}
-function show(id){["s-intro","s-q","s-name","s-res"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo({top:0,behavior:"smooth"})}
+function show(id){["s-intro","s-q","s-lead","s-res"].forEach(function(s){$(s).classList.toggle("on",s===id)});window.scrollTo({top:0})}
 function shuffle(a){for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
-function render(){var q=Q[i];$("bar").style.width=(i/Q.length*100)+"%";$("qn").textContent="Pergunta "+(i+1)+" de "+Q.length;$("qt").textContent=q[0];
-var o=$("opts");o.innerHTML="";shuffle(q[1].map(function(t,n){return{t:t,k:K[n]}})).forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){pick(x.k)};o.appendChild(b)})}
-function pick(k){sc[k]++;if(i==Q.length-1)last=k;i++;if(i<Q.length)render();else{$("bar").style.width="100%";dataLayer.push({event:"quiz_complete"});show("s-name")}}
-$("go").onclick=function(){dataLayer.push({event:"quiz_start"});$("h1").textContent="Responda com sinceridade. Não existe resposta certa.";$("lead").textContent="Escolha a alternativa que mais parece com você.";show("s-q");render()};
-function chk(){$("see").disabled=!($("ok").checked&&$("nm").value.trim().length>1)}
+function render(){var q=Q[i];$("bar").style.width=(i/Q.length*100)+"%";$("qt").textContent=q[0];var o=$("opts");o.innerHTML="";
+shuffle(q[1].map(function(t,n){return{t:t,k:K[n]}})).forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){pick(x.k)};o.appendChild(b)})}
+function pick(k){sc[k]++;ans.push(k);if(i==Q.length-1)last=k;i++;if(i<Q.length)render();else{$("bar").style.width="100%";dataLayer.push({event:"quiz_complete"});show("s-lead")}}
+$("go").onclick=function(){dataLayer.push({event:"quiz_start"});show("s-q");render()};
+function digits(){return $("ph").value.replace(/\D/g,"")}
+function chk(){$("see").disabled=!($("ok").checked&&$("nm").value.trim().length>1&&digits().length>=10)}
+$("ph").oninput=function(){var d=digits().slice(0,11),s=d;if(d.length>2)s="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");$("ph").value=s;chk()};
 $("ok").onchange=chk;$("nm").oninput=chk;
-$("see").onclick=function(){name=$("nm").value.trim();var r=K.slice().sort(function(a,b){return sc[b]-sc[a]||(a==last?-1:b==last?1:0)});
-var p=r[0],s=r[1],d=R[p];$("rt").textContent=name+", seu diagnóstico está pronto.";$("rf").textContent=d[0];$("r1").textContent=d[1];$("r2").textContent=d[2];$("r3").textContent=d[3];$("r4").textContent=d[4];$("r5").textContent=R[s][0];
-if(VIDEO_ID){$("vid").classList.remove("hide");$("vid").innerHTML='<div style="aspect-ratio:16/9;border-radius:18px;overflow:hidden"><iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'" style="width:100%;height:100%;border:0" allowfullscreen></iframe></div>'}
-dataLayer.push({event:"quiz_result",ferida:d[0]});show("s-res")};
+$("see").onclick=function(){var d=digits();if(d.length<10||d.length>11){$("err").style.display="block";return}$("err").style.display="none";
+var name=$("nm").value.trim(),r=K.slice().sort(function(a,b){return sc[b]-sc[a]||(a==last?-1:b==last?1:0)}),p=r[0],s=r[1],f=R[p];
+var qs=new URLSearchParams(location.search);
+var lead={nome:name,telefone:"55"+d,ferida:f[0],secundaria:R[s][0],pontos:sc,respostas:ans.join(""),consentimento:true,quando:new Date().toISOString(),utm_source:qs.get("utm_source")||"",utm_medium:qs.get("utm_medium")||"",utm_campaign:qs.get("utm_campaign")||"",utm_content:qs.get("utm_content")||""};
+try{var fd=new URLSearchParams();fd.append("entry.23077711",name);fd.append("entry.2146931339","55"+d);fd.append("entry.1572854814",f[0]+" / "+R[s][0]);fd.append("entry.1137956091",JSON.stringify({respostas:lead.respostas,pontos:sc,aceite:true,quando:lead.quando,utm:[lead.utm_source,lead.utm_medium,lead.utm_campaign,lead.utm_content]}));fetch(FORM,{method:"POST",mode:"no-cors",body:fd,keepalive:true})}catch(e){}
+$("rt").textContent=name+", seu resultado:";$("rf").textContent=f[0];$("r1").textContent=f[1];$("r3").textContent=f[3];
+dataLayer.push({event:"quiz_result",ferida:f[0]});dataLayer.push({event:"generate_lead"});show("s-res")};
 $("cta").onclick=function(){dataLayer.push({event:"quiz_cta_click"})};
 </script></body></html>
