@@ -24,6 +24,7 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-size:18px;padding:
 .res{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow);margin:0 0 20px}.eye{color:var(--gold-dark);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px}.res h3{font-size:34px;margin:0 0 10px;letter-spacing:-.8px}.res p{margin:0 0 14px}.res .pa{background:#eef2ef;border-radius:14px;padding:14px 16px;margin:0}
 .price{text-align:center;margin:6px 0 14px}.price s{color:var(--muted)}.price b{font-size:34px;color:var(--green);margin-left:8px}
 .hint{font-size:14px;color:var(--muted);margin:-8px 0 8px}.msg{min-height:22px;font-size:15px;font-weight:700;color:var(--gold-dark);margin:0 0 10px}.pt{font-size:15px;color:var(--muted);margin:0 0 6px}.aviso{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0}.err{color:#9c5550;font-size:13px;margin:-8px 0 12px;display:none}
+h2.c{text-align:center}.vd{display:block;width:auto;max-width:100%;height:auto;max-height:68vh;aspect-ratio:9/16;margin:0 auto 30px;border-radius:22px;background:#000;box-shadow:var(--shadow)}.res ul{margin:0 0 14px 20px;padding:0}.res li{margin:0 0 6px}.priv{font-size:13px;color:var(--muted);margin:-10px 0 20px}.priv summary{cursor:pointer;text-decoration:underline}.priv a{color:var(--gold-dark)}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M57WNVNJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="top">Pati Pasquali</div>
@@ -31,41 +32,46 @@ input[type=text],input[type=tel]{width:100%;font:inherit;font-size:18px;padding:
 
 <div class="step on" id="s-intro">
 <h1>Existe um padrão que se repete na sua vida. Qual é o seu?</h1>
-<p class="sub">8 perguntas rápidas · 3 minutos · resultado na hora, por uma mentora com mais de 25 anos de atendimento. Gratuito.</p>
+<p class="sub">8 perguntas · 3 minutos · gratuito<br>Criado por uma mentora que atende mulheres há mais de 25 anos.</p>
 <button class="btn" id="go">Quero ver o meu padrão</button>
 </div>
 
-<div class="step" id="s-q"><div class="prog"><i id="bar"></i></div><p class="hint" id="hint">Responda rápido. A primeira ideia costuma ser a verdadeira.</p><p class="msg" id="msg"></p><h2 id="qt"></h2><div id="opts"></div></div>
+<div class="step" id="s-q"><div class="prog"><i id="bar"></i></div><p class="hint" id="hint">Marque a primeira resposta que vier.</p><p class="msg" id="msg"></p><h2 id="qt"></h2><div id="opts"></div></div>
 
 <div class="step" id="s-lead">
-<h2>Seu resultado está pronto. Só falta um passo.</h2>
-<p class="sub" style="text-align:left;font-size:16px;margin-bottom:20px">Suas respostas apontaram uma ferida que pesa mais no seu padrão. Digite seus dados para ver qual é e qual o primeiro passo para hoje.</p>
+<h2>Seu resultado está pronto.</h2>
+<p class="sub" style="text-align:left;font-size:16px;margin-bottom:20px">Preencha abaixo para ver seu padrão e um primeiro passo para hoje.</p>
 <label class="f" for="nm">Como posso te chamar?</label><input type="text" id="nm" placeholder="Seu primeiro nome" autocomplete="given-name">
 <label class="f" for="ph">Seu WhatsApp (com DDD)</label><input type="tel" id="ph" placeholder="(54) 99999-9999" autocomplete="tel" inputmode="tel">
 <div class="err" id="err">Confira o número, com DDD.</div>
 <label class="chk"><input type="checkbox" id="ok"><span>Autorizo a Pati Pasquali a usar meu nome, WhatsApp e respostas para mostrar meu resultado e entrar em contato comigo. Posso pedir a exclusão dos meus dados quando quiser.</span></label>
-<button class="btn" id="see" disabled>Ver meu resultado agora</button>
+<details class="priv"><summary>Como seus dados são usados</summary><p>Seu nome, WhatsApp e respostas ficam registrados em um formulário do Google, acessado pela Pati Pasquali e sua equipe. Esta página usa ferramentas de medição do Google e da Meta para contar visitas e cliques; o resultado do seu quiz não é enviado a elas. Para corrigir ou excluir seus dados, envie uma mensagem no Instagram <a href="https://instagram.com/patipasquali" target="_blank" rel="noopener">@patipasquali</a>.</p></details>
+<button class="btn" id="see" disabled>Ver meu resultado</button>
 <p class="aviso">Ponto de partida de autoconhecimento. Não é diagnóstico clínico e não substitui acompanhamento psicológico.</p>
 </div>
 
 <div class="step" id="s-res">
 <p class="eye" id="rt"></p>
-<p class="pt">Este é o padrão que mais aparece nas suas respostas. Não é um rótulo sobre quem você é.</p>
-<div class="res"><h3 id="rf"></h3><p id="r1"></p><p class="pa"><b>Seu primeiro passo:</b> <span id="r3"></span></p><p style="margin:14px 0 0" id="rb"></p></div>
-<h2 style="font-size:clamp(22px,4.6vw,28px)">Quer entender de onde vem esse padrão? Converse com a Pati, só você e ela.</h2>
+<div class="res"><h3 id="rf"></h3><p id="r1"></p><p class="pa"><b>Seu primeiro passo:</b> <span id="r3"></span></p></div>
+<p class="pt" style="text-align:center;margin:-8px 0 30px">Este é um padrão, não um rótulo sobre quem você é.</p>
+<h2 class="c">O que o resultado não mostra</h2>
+<p class="sub" style="font-size:15px;margin:-14px 0 14px">Ouça a Pati · 1 min e meio</p>
+<video id="vd" class="vd" controls playsinline preload="none" poster="pati-capa.jpg" width="576" height="1024"><source src="pati-resultado.mp4" type="video/mp4">Seu navegador não reproduz este vídeo.</video>
 <div class="res"><p class="eye">Sessão de Diagnóstico Mulher de Valor</p>
-<p style="margin-bottom:6px"><b>Você leva:</b></p>
-<ul style="margin:0 0 6px 20px;padding:0"><li>50 minutos individuais e online com a Pati, só para a sua história.</li><li>Um olhar de quem atende pessoas há mais de 25 anos sobre o seu padrão e de onde ele vem.</li><li>Clareza sobre os próximos passos, no seu ritmo e do seu jeito.</li></ul></div>
+<h2 style="margin-bottom:14px">Agora, vamos olhar de onde ele vem?</h2>
+<ul><li>50 minutos, online, só você e a Pati</li><li>Um olhar sobre o seu padrão e a história por trás dele</li><li>Clareza sobre os próximos passos, no seu ritmo</li></ul>
 <div class="price"><s>R$ 97</s><b>R$ 47,90</b></div>
-<p class="sub" style="font-size:14px;margin:-6px 0 16px">Valor de lançamento da sessão. O preço pode mudar quando o lançamento terminar.</p>
-<a class="btn" id="cta" href="https://kiwify.app/O0eLL3q" target="_blank" rel="noopener">Quero minha Sessão de Diagnóstico</a>
-<p class="aviso">Pagamento seguro pela Kiwify · Sessão individual online de 50 minutos.</p>
-<p class="aviso">Esta sessão não substitui acompanhamento psicológico e não promete resultados. Se você está em sofrimento intenso, procure um profissional de saúde ou ligue para o CVV, 188 (24 horas, gratuito).</p>
+<p class="pt" style="text-align:center;margin-bottom:14px">Valor de lançamento</p>
+<a class="btn" id="cta" href="https://kiwify.app/O0eLL3q">Quero minha sessão</a>
+<p class="aviso">Você garante a sessão agora e o horário é combinado com você depois da compra.<br>Pagamento seguro pela Kiwify.</p></div>
+<p class="aviso">Não é diagnóstico clínico, não substitui acompanhamento psicológico e não promete resultados. Se você está em sofrimento intenso, procure um profissional de saúde ou ligue para o CVV, 188 (24 horas, gratuito).</p>
 </div>
 
 </div></main>
 <script>
 window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+function track(meta,ga,std,params){try{if(window.fbq)fbq(std?"trackSingle":"trackSingleCustom","4198309187097326",meta,params||{});var g={send_to:"G-17H1Q8DBFX"};for(var k in params||{})g[k]=params[k];gtag("event",ga,g)}catch(e){}}
 var FORM="https://docs.google.com/forms/d/e/1FAIpQLSddqElTS8mMlBF3mAlZm8IhpM4O4wBnYH1SDpVsvSTwX45K1w/formResponse";
 var Q=[["Quando alguém te pede algo que você não quer fazer, o que costuma acontecer?", ["Digo sim para não decepcionar e depois me irrito comigo", "Digo sim com medo de a pessoa se afastar", "Digo sim e ainda sinto que deveria fazer mais", "Faço eu mesma, porque só confio no meu jeito", "Faço, mas fico ressentida porque não é justo"]], ["Numa discussão com quem você ama, o que mais dói?", ["Sentir que não sou aceita como sou", "O silêncio e a distância depois", "Me sentir pequena ou exposta", "Perceber que o que combinamos não foi cumprido", "Ser tratada de forma injusta"]], ["Quando algo dá errado no trabalho, você…", ["Me retraio e evito me expor", "Fico esperando que alguém me apoie", "Me culpo e sinto vergonha", "Assumo o controle e refaço tudo", "Me irrito, porque fiz a minha parte"]], ["Quando você gasta sem pensar, em geral é porque…", ["Quero me sentir aceita", "Estou me sentindo sozinha", "Me cobro muito e preciso me compensar", "Não confio em ninguém para cuidar do meu dinheiro", "Acho que mereço depois de tanto esforço"]], ["Qual é o seu maior medo no dia a dia?", ["Não ser boa o suficiente", "Ficar sozinha", "Passar vergonha", "Ser enganada", "Não ser reconhecida pelo que faço"]], ["Como as pessoas próximas te descrevem?", ["Reservada ou agradável demais", "Intensa, que precisa de presença", "Prestativa demais", "Controladora", "Exigente e perfeccionista"]], ["Quando ninguém reconhece o que você faz, você sente…", ["Que não sou importante", "Que estão se afastando de mim", "Que sou pequena", "Desconfiança", "Raiva"]], ["Qual frase é mais sua?", ["“Não quero incomodar.”", "“Não me deixa.”", "“Eu deveria ter feito mais.”", "“Se eu não fizer, ninguém faz.”", "“Não é justo.”"]]],R={"R": ["Rejeição", "Você diz sim por medo de decepcionar, se cala para não incomodar e, quando não aguenta mais, explode. Depois vem a culpa.", "Agradar para ser aceita, esconder o que sente e guardar até estourar.", "Hoje, diga um “não” pequeno, sem justificar demais. Observe o que acontece de verdade, e não o que você imagina que vai acontecer.", "de onde esse padrão veio e o que ele protege em você."], "A": ["Abandono", "Você aguenta mais do que deveria para não ficar sozinha, precisa de confirmação de que está tudo bem e sente quando alguém se afasta, mesmo um pouco.", "Se agarrar, cobrar presença e ceder demais para a pessoa ficar.", "Hoje, fique 10 minutos com o desconforto de não receber resposta antes de cobrar. Respire e perceba o que você sente.", "quando esse medo começou e como você pode se dar a presença que busca nos outros."], "H": ["Humilhação", "Você se coloca por último, pede desculpa à toa, faz mais do que devia e sente que nunca é suficiente. Pedir ajuda dá vergonha.", "Servir demais, se sobrecarregar e não receber o que precisa.", "Hoje, peça uma ajuda pequena a alguém, sem pedir desculpa.", "onde você aprendeu que seu valor depende de servir e como separar cuidar de se anular."], "T": ["Traição", "“Se eu não fizer, ninguém faz.” Você tem dificuldade de confiar e de delegar, e acaba sobrecarregada e distante de quem ama.", "Controlar, antecipar o pior e não deixar o outro fazer do jeito dele.", "Hoje, entregue uma tarefa pequena e não corrija o resultado.", "quando a confiança foi quebrada e o que você precisa para confiar de novo, em você e nos outros."], "I": ["Injustiça", "Você exige muito de si e dos outros, se irrita com o que “não é justo” e tem dificuldade de relaxar com erros, os seus e os alheios.", "Rigidez, perfeccionismo e ressentimento guardado.", "Hoje, permita um erro pequeno, seu ou de outra pessoa, sem corrigir nem comentar.", "de onde vem a regra de que errar é perigoso e como flexibilizar sem perder seus valores."]},K=["R","A","H","T","I"];
 var RX={R:["O medo de ser demais ou de decepcionar","Você diz sim para não decepcionar. Engole o que sente para não incomodar. Quando não aguenta mais, explode, e depois vem a culpa.","Hoje, diga um “não” pequeno, sem justificar demais.","Entender de onde vem esse medo é o que começa a soltar o padrão. Na sessão, a Pati olha isso com você."],
@@ -73,16 +79,16 @@ A:["O medo de ficar sozinha","Você aguenta mais do que deveria para não ficar 
 H:["Sentir que nunca é suficiente","Você se coloca por último, pede desculpa à toa e faz mais do que devia. Mesmo assim, fica a sensação de que nunca basta.","Hoje, peça uma ajuda pequena, sem pedir desculpa.","Quando você enxerga de onde vem essa régua, ela pesa menos. A sessão é o espaço para olhar isso com calma."],
 T:["“Se eu não fizer, ninguém faz”","Confiar e delegar custa caro para você. Você fica sobrecarregada e, sem perceber, mais distante de quem ama.","Hoje, entregue uma tarefa pequena e não corrija o resultado.","Esse padrão costuma ter uma história por trás. Na sessão, a Pati ajuda você a reconhecê-la e a ver o que pode mudar."],
 I:["A cobrança que não deixa você descansar","Você exige muito de si e dos outros. O que “não é justo” te tira do sério, e relaxar diante de um erro parece quase impossível.","Hoje, deixe passar um erro pequeno sem corrigir nem comentar.","Essa exigência tem uma origem. Na sessão, a Pati ajuda você a entendê-la, para descansar sem culpa."]};
-var PM={3:"Já passou de um terço. Siga no seu ritmo.",5:"Mais da metade. Seu padrão já está aparecendo.",7:"Falta uma só. Seu resultado está quase pronto."};
+var PM={3:"Siga no seu ritmo.",5:"Mais da metade.",7:"Última pergunta."};
 var i=0,sc={R:0,A:0,H:0,T:0,I:0},last="",ans=[];
 function $(x){return document.getElementById(x)}
 function show(id){["s-intro","s-q","s-lead","s-res"].forEach(function(s){$(s).classList.toggle("on",s===id)});window.scrollTo({top:0})}
 function shuffle(a){for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
 function render(){var q=Q[i];$("bar").style.width=(i/Q.length*100)+"%";$("qt").textContent=q[0];$("msg").textContent=PM[i]||"";var o=$("opts");o.innerHTML="";
 shuffle(q[1].map(function(t,n){return{t:t,k:K[n]}})).forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){pick(x.k)};o.appendChild(b)})}
-function pick(k){sc[k]++;ans.push(k);if(i==Q.length-1)last=k;i++;if(i<Q.length)render();else{$("bar").style.width="100%";dataLayer.push({event:"quiz_complete"});show("s-lead")}}
-$("go").onclick=function(){dataLayer.push({event:"quiz_start"});show("s-q");render()};
-function digits(){return $("ph").value.replace(/\D/g,"")}
+var lp=0;function pick(k){if(Date.now()-lp<350)return;lp=Date.now();sc[k]++;ans.push(k);if(i==Q.length-1)last=k;i++;if(i<Q.length)render();else{$("bar").style.width="100%";dataLayer.push({event:"quiz_complete"});show("s-lead")}}
+$("go").onclick=function(){dataLayer.push({event:"quiz_start"});track("QuizStart","quiz_start");show("s-q");render()};
+function digits(){var d=$("ph").value.replace(/\D/g,"");if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);return d}
 function chk(){$("see").disabled=!($("ok").checked&&$("nm").value.trim().length>1&&digits().length>=10)}
 $("ph").oninput=function(){var d=digits().slice(0,11),s=d;if(d.length>2)s="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");$("ph").value=s;chk()};
 $("ok").onchange=chk;$("nm").oninput=chk;
@@ -91,7 +97,10 @@ var name=$("nm").value.trim(),r=K.slice().sort(function(a,b){return sc[b]-sc[a]|
 var qs=new URLSearchParams(location.search);
 var lead={nome:name,telefone:"55"+d,ferida:f[0],secundaria:R[s][0],pontos:sc,respostas:ans.join(""),consentimento:true,quando:new Date().toISOString(),utm_source:qs.get("utm_source")||"",utm_medium:qs.get("utm_medium")||"",utm_campaign:qs.get("utm_campaign")||"",utm_content:qs.get("utm_content")||""};
 try{var fd=new URLSearchParams();fd.append("entry.23077711",name);fd.append("entry.2146931339","55"+d);fd.append("entry.1572854814",f[0]+" / "+R[s][0]);fd.append("entry.1137956091",JSON.stringify({respostas:lead.respostas,pontos:sc,aceite:true,quando:lead.quando,utm:[lead.utm_source,lead.utm_medium,lead.utm_campaign,lead.utm_content]}));fetch(FORM,{method:"POST",mode:"no-cors",body:fd,keepalive:true})}catch(e){}
-$("rt").textContent=name+", seu resultado:";var x=RX[p];$("rf").textContent=x[0];$("r1").textContent=x[1];$("r3").textContent=x[2];$("rb").textContent=x[3];
-dataLayer.push({event:"quiz_result",ferida:f[0]});dataLayer.push({event:"generate_lead"});show("s-res")};
-$("cta").onclick=function(){dataLayer.push({event:"quiz_cta_click"})};
+$("rt").textContent=name+", seu resultado:";var x=RX[p];$("rf").textContent=x[0];$("r1").textContent=x[1];$("r3").textContent=x[2];
+dataLayer.push({event:"quiz_result",ferida:f[0]});track("Lead","generate_lead",true);show("s-res")};
+var vd=$("vd"),vs={};function ve(n,m){if(!vs[n]){vs[n]=1;track(m,n)}}
+vd.onplay=function(){ve("video_start","VideoStart")};vd.ontimeupdate=function(){if(vd.duration&&vd.currentTime/vd.duration>=.5)ve("video_50","Video50")};vd.onended=function(){ve("video_complete","VideoComplete")};
+$("cta").onclick=function(e){e.preventDefault();var u=this.href;vd.pause();track("InitiateCheckout","begin_checkout",true,{value:47.9,currency:"BRL"});setTimeout(function(){location.href=u},400)};
+(function(){var q=new URLSearchParams(location.search),o=new URLSearchParams();q.forEach(function(v,k){if(k.indexOf("utm_")===0)o.append(k,v)});if(String(o))$("cta").href+="?"+o})();
 </script></body></html>
