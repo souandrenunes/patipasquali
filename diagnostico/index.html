@@ -31,16 +31,17 @@ h2.c{text-align:center}.vd{display:block;width:auto;max-width:100%;height:auto;m
 <main><div class="box">
 
 <div class="step on" id="s-intro">
-<h1>Existe um padrão que se repete na sua vida. Qual é o seu?</h1>
-<p class="sub">8 perguntas · 3 minutos · gratuito<br>Criado por uma mentora que atende mulheres há mais de 25 anos.</p>
-<button class="btn" id="go">Quero ver o meu padrão</button>
+<h1 id="h1"></h1>
+<p class="sub" id="hs" style="font-size:19px"></p>
+<div class="res" id="hp" style="display:none;padding:18px 20px;margin-bottom:22px"><p style="margin:0 0 8px"><b>1.</b> Responda as perguntas</p><p style="margin:0 0 8px"><b>2.</b> Receba o resultado na hora</p><p style="margin:0"><b>3.</b> Dê um primeiro passo hoje</p></div>
+<button class="btn" id="go"></button>
+<p class="aviso">3 minutos · autoconhecimento, não é diagnóstico clínico</p>
 </div>
 
 <div class="step" id="s-q"><div class="prog"><i id="bar"></i></div><p class="hint" id="hint">Marque a primeira resposta que vier.</p><p class="msg" id="msg"></p><h2 id="qt"></h2><div id="opts"></div></div>
 
 <div class="step" id="s-lead">
-<h2>Seu resultado está pronto.</h2>
-<p class="sub" style="text-align:left;font-size:16px;margin-bottom:20px">Preencha abaixo para ver seu padrão e um primeiro passo para hoje.</p>
+<h2 id="gt">Seu resultado está pronto.</h2>
 <label class="f" for="nm">Como posso te chamar?</label><input type="text" id="nm" placeholder="Seu primeiro nome" autocomplete="given-name">
 <label class="f" for="ph">Seu WhatsApp (com DDD)</label><input type="tel" id="ph" placeholder="(54) 99999-9999" autocomplete="tel" inputmode="tel">
 <div class="err" id="err">Confira o número, com DDD.</div>
@@ -52,14 +53,14 @@ h2.c{text-align:center}.vd{display:block;width:auto;max-width:100%;height:auto;m
 
 <div class="step" id="s-res">
 <p class="eye" id="rt"></p>
-<div class="res"><h3 id="rf"></h3><p id="r1"></p><p class="pa"><b>Seu primeiro passo:</b> <span id="r3"></span></p></div>
+<div class="res"><p class="eye">A sua frase</p><h3 id="fr"></h3><p class="eye" style="margin-top:16px">O que está por trás dela</p><h3 id="rf" style="font-size:24px"></h3><p id="r1"></p><p id="rc"></p><p id="r2"></p><p id="rd"></p><p class="pa"><b>Seu primeiro passo:</b> <span id="r3"></span></p></div>
 <p class="pt" style="text-align:center;margin:-8px 0 30px">Este é um padrão, não um rótulo sobre quem você é.</p>
 <h2 class="c">O que o resultado não mostra</h2>
 <p class="sub" style="font-size:15px;margin:-14px 0 14px">Ouça a Pati · 1 min e meio</p>
 <video id="vd" class="vd" controls playsinline preload="none" poster="pati-capa.jpg" width="576" height="1024"><source src="pati-resultado.mp4" type="video/mp4">Seu navegador não reproduz este vídeo.</video>
 <div class="res"><p class="eye">Sessão de Diagnóstico Mulher de Valor</p>
-<h2 style="margin-bottom:14px">Agora, vamos olhar de onde ele vem?</h2>
-<ul><li>50 minutos, online, só você e a Pati</li><li>Um olhar sobre o seu padrão e a história por trás dele</li><li>Clareza sobre os próximos passos, no seu ritmo</li></ul>
+<h2 style="margin-bottom:14px">Entenda por que você repete isso e o que fazer diferente nesta semana</h2>
+<ul><li>50 minutos, online, só você e a Pati</li><li>Onde o seu padrão aparece hoje, em situações suas</li><li>A história que pode estar por trás dele</li><li>O que tentar de diferente, no seu ritmo</li></ul>
 <div class="price"><s>R$ 97</s><b>R$ 47,90</b></div>
 <p class="pt" style="text-align:center;margin-bottom:14px">Valor de lançamento</p>
 <a class="btn" id="cta" href="https://pay.kiwify.com.br/3np0VBK">Quero minha sessão</a>
@@ -80,30 +81,45 @@ var Q=[["Quando alguém te pede algo que você não quer fazer, o que costuma ac
 var RX={R:["O medo de ser demais ou de decepcionar","Você diz sim para não decepcionar. Engole o que sente para não incomodar. Quando não aguenta mais, explode, e depois vem a culpa.","Hoje, diga um “não” pequeno, sem justificar demais.","Entender de onde vem esse medo é o que começa a soltar o padrão. Na sessão, a Pati olha isso com você."],
 A:["O medo de ficar sozinha","Você aguenta mais do que deveria para não ficar sozinha. Precisa ouvir que está tudo bem e sente quando alguém se afasta, mesmo sem ninguém dizer nada.","Hoje, fique 10 minutos com o desconforto de não ter resposta antes de cobrar.","Esse padrão tem um começo. Na sessão, a Pati ajuda você a ver onde ele nasceu e como ele aparece hoje."],
 H:["Sentir que nunca é suficiente","Você se coloca por último, pede desculpa à toa e faz mais do que devia. Mesmo assim, fica a sensação de que nunca basta.","Hoje, peça uma ajuda pequena, sem pedir desculpa.","Quando você enxerga de onde vem essa régua, ela pesa menos. A sessão é o espaço para olhar isso com calma."],
-T:["“Se eu não fizer, ninguém faz”","Confiar e delegar custa caro para você. Você fica sobrecarregada e, sem perceber, mais distante de quem ama.","Hoje, entregue uma tarefa pequena e não corrija o resultado.","Esse padrão costuma ter uma história por trás. Na sessão, a Pati ajuda você a reconhecê-la e a ver o que pode mudar."],
+T:["O peso de ter que dar conta sozinha","Confiar e delegar custa caro para você. Você fica sobrecarregada e, sem perceber, mais distante de quem ama.","Hoje, entregue uma tarefa pequena e não corrija o resultado.","Esse padrão costuma ter uma história por trás. Na sessão, a Pati ajuda você a reconhecê-la e a ver o que pode mudar."],
 I:["A cobrança que não deixa você descansar","Você exige muito de si e dos outros. O que “não é justo” te tira do sério, e relaxar diante de um erro parece quase impossível.","Hoje, deixe passar um erro pequeno sem corrigir nem comentar.","Essa exigência tem uma origem. Na sessão, a Pati ajuda você a entendê-la, para descansar sem culpa."]};
-var PM={3:"Siga no seu ritmo.",5:"Mais da metade.",7:"Última pergunta."};
+var X=[["Há quanto tempo você percebe isso se repetindo?",["Há poucos meses","Há alguns anos","Desde que me entendo por gente","Só percebi agora, respondendo"]],["O que você mais queria que mudasse?",["Dizer não sem culpa","Parar de ter medo de ficar sozinha","Sentir que o que eu faço é suficiente","Conseguir confiar e dividir o peso","Descansar sem me cobrar"]]],ex=[],TOT=Q.length+X.length;
+var CU={R:"Com o tempo, isso costuma custar a sua voz: as pessoas passam a conhecer só a parte de você que concorda.",A:"Com o tempo, isso costuma custar a sua paz: boa parte do dia vai para conferir se está tudo bem.",H:"Com o tempo, isso costuma custar o seu descanso: sobra cuidado para todo mundo e pouco para você.",T:"Com o tempo, isso costuma custar leveza e proximidade: você carrega sozinha o que poderia dividir.",I:"Com o tempo, isso costuma custar o seu descanso e afastar quem está perto, porque nada parece bom o bastante."};
+var FR={R:"“Não quero incomodar.”",A:"“Não me deixa.”",H:"“Eu deveria ter feito mais.”",T:"“Se eu não fizer, ninguém faz.”",I:"“Não é justo.”"};
+var PM={3:"Siga no seu ritmo.",5:"Metade do caminho.",8:"Faltam só duas."};
+// ROLETA: mude os números para mandar mais ou menos tráfego a cada versão (0 desliga). ?v=a|b|c|d na URL força a versão.
+var PESOS={a:25,b:25,c:25,d:25};
+var TELA={a:["Existe uma frase que comanda a sua vida.","E você nem percebe quando obedece.","Descobrir a minha frase"],
+b:["“Eu digo sim para não chatear ninguém, e depois fico com raiva de mim.”","Se isso soa familiar, existe uma frase por trás.","Quero saber qual é"],
+c:["Entenda o padrão que pode estar sabotando a sua vida hoje","Para parar de repetir, primeiro é preciso enxergar.","Fazer meu diagnóstico gratuito"],
+d:["Uma cena pequena. Uma reação enorme.","Um “visto” sem resposta. Um sim que era não. Existe um motivo para pesar tanto.","Descobrir o motivo"]};
+var VAR=(function(){var q=(new URLSearchParams(location.search).get("v")||"").toLowerCase(),g="";try{g=localStorage.getItem("quiz_v")||""}catch(e){}
+var v=TELA[q]?q:(TELA[g]&&PESOS[g]>0?g:"");if(!v){var k=Object.keys(TELA),t=k.reduce(function(n,x){return n+PESOS[x]},0),r=Math.random()*t;v=k.filter(function(x){return (r-=PESOS[x])<0&&PESOS[x]>0})[0]||"a"}
+try{localStorage.setItem("quiz_v",v)}catch(e){}return v})();
+document.getElementById("h1").textContent=TELA[VAR][0];document.getElementById("hs").textContent=TELA[VAR][1];document.getElementById("go").textContent=TELA[VAR][2];document.getElementById("hp").style.display=VAR==="c"?"":"none";
+window.dataLayer.push({quiz_variante:VAR});
 var i=0,sc={R:0,A:0,H:0,T:0,I:0},last="",ans=[];
 function $(x){return document.getElementById(x)}
 function show(id){["s-intro","s-q","s-lead","s-res"].forEach(function(s){$(s).classList.toggle("on",s===id)});window.scrollTo({top:0})}
 function shuffle(a){for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
-function render(){var q=Q[i];$("bar").style.width=(i/Q.length*100)+"%";$("qt").textContent=q[0];$("msg").textContent=PM[i]||"";var o=$("opts");o.innerHTML="";
-shuffle(q[1].map(function(t,n){return{t:t,k:K[n]}})).forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){pick(x.k)};o.appendChild(b)})}
-var lp=0;function pick(k){if(Date.now()-lp<350)return;lp=Date.now();sc[k]++;ans.push(k);if(i==Q.length-1)last=k;i++;if(i<Q.length)render();else{$("bar").style.width="100%";dataLayer.push({event:"quiz_complete"});show("s-lead")}}
-$("go").onclick=function(){dataLayer.push({event:"quiz_start"});track("QuizStart","quiz_start");show("s-q");render()};
+function render(){var fx=i>=Q.length,q=fx?X[i-Q.length]:Q[i];$("bar").style.width=(i/TOT*100)+"%";$("qt").textContent=q[0];$("msg").textContent=PM[i]||"";var o=$("opts");o.innerHTML="";
+var lst=q[1].map(function(t,n){return{t:t,k:fx?t:K[n]}});(fx?lst:shuffle(lst)).forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){pick(x.k)};o.appendChild(b)})}
+var lp=0;function pick(k){if(Date.now()-lp<350)return;lp=Date.now();if(i<Q.length){sc[k]++;ans.push(k);if(i==Q.length-1)last=k}else ex.push(k);i++;if(i<TOT)render();else{$("bar").style.width="100%";$("gt").textContent="Encontramos a sua frase.";dataLayer.push({event:"quiz_complete"});show("s-lead")}}
+function rank(){return K.slice().sort(function(a,b){return sc[b]-sc[a]||(a==last?-1:b==last?1:0)})}
+$("go").onclick=function(){dataLayer.push({event:"quiz_start"});track("QuizStart","quiz_start",false,{variante:VAR});show("s-q");render()};
 function digits(){var d=$("ph").value.replace(/\D/g,"");if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);return d}
 function chk(){$("see").disabled=!($("ok").checked&&$("nm").value.trim().length>1&&digits().length>=10)}
 $("ph").oninput=function(){var d=digits().slice(0,11),s=d;if(d.length>2)s="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");$("ph").value=s;chk()};
 $("ok").onchange=chk;$("nm").oninput=chk;
 $("see").onclick=function(){var d=digits();if(d.length<10||d.length>11){$("err").style.display="block";return}$("err").style.display="none";
-var name=$("nm").value.trim(),r=K.slice().sort(function(a,b){return sc[b]-sc[a]||(a==last?-1:b==last?1:0)}),p=r[0],s=r[1],f=R[p];
+var name=$("nm").value.trim(),r=rank(),p=r[0],s=r[1],f=R[p];
 var qs=new URLSearchParams(location.search);
 var lead={nome:name,telefone:"55"+d,ferida:f[0],secundaria:R[s][0],pontos:sc,respostas:ans.join(""),consentimento:true,quando:new Date().toISOString(),utm_source:qs.get("utm_source")||"",utm_medium:qs.get("utm_medium")||"",utm_campaign:qs.get("utm_campaign")||"",utm_content:qs.get("utm_content")||""};
-try{var fd=new URLSearchParams();fd.append("entry.23077711",name);fd.append("entry.2146931339","55"+d);fd.append("entry.1572854814",f[0]+" / "+R[s][0]);fd.append("entry.1137956091",JSON.stringify({respostas:lead.respostas,pontos:sc,aceite:true,quando:lead.quando,utm:[lead.utm_source,lead.utm_medium,lead.utm_campaign,lead.utm_content]}));fetch(FORM,{method:"POST",mode:"no-cors",body:fd,keepalive:true})}catch(e){}
-$("rt").textContent=name+", seu resultado:";var x=RX[p];$("rf").textContent=x[0];$("r1").textContent=x[1];$("r3").textContent=x[2];
-dataLayer.push({event:"quiz_result",ferida:f[0]});FONE="55"+d;var lid="Lead-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);dataLayer.push({event:"lead_cadastro",lead_event_id:lid});capi("Lead",lid);show("s-res")};
+try{var fd=new URLSearchParams();fd.append("entry.23077711",name);fd.append("entry.2146931339","55"+d);fd.append("entry.1572854814",f[0]+" / "+R[s][0]);fd.append("entry.1137956091",JSON.stringify({versao:VAR,respostas:lead.respostas,pontos:sc,tempo:ex[0],desejo:ex[1],aceite:true,quando:lead.quando,utm:[lead.utm_source,lead.utm_medium,lead.utm_campaign,lead.utm_content]}));fetch(FORM,{method:"POST",mode:"no-cors",body:fd,keepalive:true})}catch(e){}
+$("rt").textContent=name+", seu resultado:";var x=RX[p];$("fr").textContent=FR[p];$("rf").textContent=x[0];$("r1").textContent=x[1];$("r3").textContent=x[2];$("rc").textContent=CU[p];$("r2").textContent=sc[s]>0?"Junto com ele aparece outro: "+RX[s][0]+".":"";$("rd").textContent=ex[1]?"Você disse que o que mais queria mudar é: “"+ex[1].toLowerCase()+"”. É um bom ponto para começar.":"";
+dataLayer.push({event:"quiz_result",ferida:f[0]});FONE="55"+d;var lid="Lead-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);dataLayer.push({event:"lead_cadastro",lead_event_id:lid,quiz_variante:VAR});gtag("event","quiz_lead",{send_to:"G-17H1Q8DBFX",variante:VAR});capi("Lead",lid);show("s-res")};
 var vd=$("vd"),vs={};function ve(n,m){if(!vs[n]){vs[n]=1;track(m,n)}}
 vd.onplay=function(){ve("video_start","VideoStart")};vd.ontimeupdate=function(){if(vd.duration&&vd.currentTime/vd.duration>=.5)ve("video_50","Video50")};vd.onended=function(){ve("video_complete","VideoComplete")};
-$("cta").onclick=function(e){e.preventDefault();var u=this.href;vd.pause();track("InitiateCheckout","begin_checkout",true,{value:47.9,currency:"BRL"});setTimeout(function(){location.href=u},400)};
+$("cta").onclick=function(e){e.preventDefault();var u=this.href;vd.pause();track("InitiateCheckout","begin_checkout",true,{value:47.9,currency:"BRL",variante:VAR});setTimeout(function(){location.href=u},400)};
 (function(){var q=new URLSearchParams(location.search),o=new URLSearchParams();q.forEach(function(v,k){if(k.indexOf("utm_")===0)o.append(k,v)});if(String(o))$("cta").href+="?"+o})();
 </script></body></html>
